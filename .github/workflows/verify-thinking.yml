@@ -1,0 +1,21 @@
+name: Thinking parser and server tests
+on:
+  push:
+    branches: [check/thinking-dec26]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Check streaming completion
+        run: go test ./thinking ./server -run '^(TestFlush|TestChatWithPromptEndingInThinkTag)$' -count=1
+      - name: Parser and server suites
+        run: go test ./thinking ./server -count=1
